@@ -9,12 +9,13 @@
 
    
 2. install and run docker-registry
+
    docker run -d -p 5000:5000 --net=host --restart=always --name registry registry
-   
    Note: images are stored in /var/lib/registry/docker/registry/v2/repositories
    
    
 3. install and run etcd
+
    docker pull ipolyzos/etcd
    docker run --net=host -d ipolyzos/etcd:latest /go/bin/etcd --addr=127.0.0.1:4001 --bind-addr=0.0.0.0:4001 --data-dir=/var/etcd/data
 
