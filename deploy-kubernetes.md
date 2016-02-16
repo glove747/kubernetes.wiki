@@ -35,8 +35,8 @@
    wget https://storage.googleapis.com/kubernetes-release/release/v1.0.3/bin/linux/amd64/kubelet  
    wget https://storage.googleapis.com/kubernetes-release/release/v1.0.3/bin/linux/amd64/kube-proxy  
    chmod +x *  
-   kubelet --api-servers=127.0.0.1:8080 --pod-infra-container-image="docker.io/kubernetes/pause"  
-   kube-proxy --master=127.0.0.1:8080  
+   ./kubelet --api-servers=controller_ip:8080 --pod-infra-container-image="docker.io/kubernetes/pause" &  
+   ./kube-proxy --master=controller_ip:8080 &  
       
    Note: below services should be running on minion
          - kubelet  
