@@ -26,3 +26,4 @@ KUBE_APISERVER_OPTS="--address=0.0.0.0 \
 --portal_net=11.1.1.0/24"  
 
 BUG : ensure "if false && [ -x /sbin/initctl ] && /sbin/initctl version 2>/dev/null | grep -q upstart; then" in /etc/init.d/kube-apiserver  
+service kube-apiserver start
