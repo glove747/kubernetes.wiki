@@ -25,4 +25,4 @@ KUBE_APISERVER_OPTS="--address=0.0.0.0 \
 --logtostderr=true \
 --portal_net=11.1.1.0/24"  
 
-ensure /etc/init.d/kube-apiserver "if false && [ -x /sbin/initctl ] && /sbin/initctl version 2>/dev/null | grep -q upstart; then"  
+BUG : ensure "if false && [ -x /sbin/initctl ] && /sbin/initctl version 2>/dev/null | grep -q upstart; then" in /etc/init.d/kube-apiserver  
