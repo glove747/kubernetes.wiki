@@ -16,3 +16,13 @@ cp /root/etcd-v2.2.5-linux-amd64/etcd* /opt/bin/
 vi /etc/default/etcd  
 ETCD_OPTS="-advertise-client-urls=http://0.0.0.0:4001"  
 service etcd start
+
+# start kube
+vi /etc/default/kube-apiserver  
+KUBE_APISERVER_OPTS="--address=0.0.0.0 \
+--port=8080 \
+--etcd_servers=http://127.0.0.1:4001 \
+--logtostderr=true \
+--portal_net=11.1.1.0/24"  
+
+ensure /etc/init.d/kube-apiserver "if false && [ -x /sbin/initctl ] && /sbin/initctl version 2>/dev/null | grep -q upstart; then"  
