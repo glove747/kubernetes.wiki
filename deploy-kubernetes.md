@@ -17,7 +17,7 @@ vi /etc/default/etcd
 ETCD_OPTS="-advertise-client-urls=http://0.0.0.0:4001"  
 service etcd start
 
-# start kube
+# start kube-master
 BUG : ensure "if false && [ -x /sbin/initctl ] && /sbin/initctl version 2>/dev/null | grep -q upstart; then" in /etc/init.d/kube*  
 vi /etc/default/kube-apiserver  
 KUBE_APISERVER_OPTS="--address=0.0.0.0 \
@@ -39,7 +39,7 @@ KUBE_SCHEDULER_OPTS="--logtostderr=true \
 --master=127.0.0.1:8080"  
 service kube-scheduler start
 
-# setup minion
+# setup kube-minion
 scp /root/kubernetes/cluster/ubuntu/minion/init_conf/* root@minion/etc/init/  
 scp /root/kubernetes/cluster/ubuntu/minion/init_scripts/* root@minion/etc/init.d/  
 
