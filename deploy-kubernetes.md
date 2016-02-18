@@ -56,4 +56,8 @@ service kube-proxy start
 
 # testing
 cd /opt/bin/  
-./kubectl get nodes  
+./kubectl get nodes
+  
+create a pod  
+refer to http://kamalmarhubi.com/blog/2015/09/06/kubernetes-from-the-ground-up-the-api-server/  
+kubectl create -f nginx.json  
