@@ -1,4 +1,4 @@
-# setup kube
+# prepare
 wget https://github.com/kubernetes/kubernetes/releases/download/v1.2.0-alpha.7/kubernetes.tar.gz  
 tar xf kubernetes.tar.gz  
 cd kubernetes/server  
