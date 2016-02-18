@@ -38,3 +38,16 @@ KUBE_SCHEDULER_OPTS="--logtostderr=true \
 --address=0.0.0.0 \
 --master=127.0.0.1:8080"  
 service kube-scheduler start
+
+# setup minion
+scp /root/kubernetes/cluster/ubuntu/minion/init_conf/* root@minion/etc/init/  
+scp /root/kubernetes/cluster/ubuntu/minion/init_scripts/* root@minion/etc/init.d/  
+
+install docker-engine  
+apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 58118E89F3A912897C070ADBF76221572C52609D  
+vi /etc/apt/sources.list.d/docker.list  
+deb https://apt.dockerproject.org/repo ubuntu-trusty main  
+apt-get update  
+apt-get install docker-engine  
+service kubelet start  
+service kube-proxy start  
