@@ -51,3 +51,7 @@ apt-get update
 apt-get install docker-engine  
 service kubelet start  
 service kube-proxy start  
+
+# testing
+cd /opt/bin/  
+./kubectl get nodes  
