@@ -39,6 +39,8 @@ KUBE_SCHEDULER_OPTS="--logtostderr=true \
 --master=127.0.0.1:8080"  
 service kube-scheduler start
 
+cp /opt/bin/kubectl /usr/bin/  
+
 # setup kube-minion
 scp /root/kubernetes/cluster/ubuntu/minion/init_conf/* root@minion/etc/init/  
 scp /root/kubernetes/cluster/ubuntu/minion/init_scripts/* root@minion/etc/init.d/  
