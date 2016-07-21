@@ -4,7 +4,7 @@ tar xf kubernetes.tar.gz
 cd kubernetes/server  
 tar xf kubernetes-server-linux-amd64.tar.gz  
 cd kubernetes/server/bin/  
-APIserver:kube-apiserver kube-scheduler kube-controller-manager kubecfg 
+APIserver:kube-apiserver kube-scheduler kube-controller-manager kubecfg  
 cp -a kube* /opt/bin/  
 cp /root/kubernetes/cluster/ubuntu/master/init_conf/* /etc/init/  
 cp /root/kubernetes/cluster/ubuntu/master/init_scripts/* /etc/init.d/ (include etcd)  
